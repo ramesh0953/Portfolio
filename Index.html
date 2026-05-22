@@ -1,0 +1,914 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes"
+    />
+    <title>Bhuragala Ramesh | Embedded & IoT Portfolio</title>
+    <!-- Google Fonts + Font Awesome 6 -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        background: #0a0f1f;
+        font-family: "Inter", sans-serif;
+        color: #eff3fc;
+        line-height: 1.5;
+        scroll-behavior: smooth;
+        overflow-x: hidden;
+      }
+
+      /* custom scroll */
+      ::-webkit-scrollbar {
+        width: 5px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #111827;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #2dd4bf;
+        border-radius: 8px;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+
+      /* fluid typography using clamp */
+      h1 {
+        font-size: clamp(2rem, 8vw, 3rem);
+      }
+      .section-title {
+        font-size: clamp(1.6rem, 5vw, 2rem);
+      }
+      body {
+        font-size: clamp(0.9rem, 2.5vw, 1rem);
+      }
+
+      /* glassmorphic cards */
+      .glass-card {
+        background: rgba(18, 25, 45, 0.75);
+        backdrop-filter: blur(2px);
+        border-radius: 28px;
+        border: 1px solid rgba(45, 212, 191, 0.25);
+        transition: all 0.3s ease;
+        box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.4);
+      }
+      .glass-card:hover {
+        border-color: #2dd4bf;
+        transform: translateY(-4px);
+        box-shadow: 0 25px 40px -12px rgba(0, 0, 0, 0.6);
+      }
+
+      /* gradient text */
+      .gradient-text {
+        background: linear-gradient(135deg, #c084fc, #2dd4bf);
+        background-clip: text;
+        -webkit-background-clip: text;
+        color: transparent;
+        font-weight: 700;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        background: rgba(45, 212, 191, 0.12);
+        border: 1px solid rgba(45, 212, 191, 0.5);
+        padding: 10px 20px;
+        border-radius: 40px;
+        font-weight: 600;
+        font-size: 0.9rem;
+        transition: all 0.2s;
+        cursor: pointer;
+        text-decoration: none;
+        color: #eff3fc;
+        white-space: nowrap;
+      }
+      @media (max-width: 480px) {
+        .btn {
+          white-space: normal;
+          padding: 8px 16px;
+          font-size: 0.8rem;
+        }
+      }
+      .btn-primary {
+        background: #2dd4bf;
+        border-color: #2dd4bf;
+        color: #0a0f1f;
+      }
+      .btn-primary:hover {
+        background: #20b8a4;
+        transform: scale(1.02);
+        box-shadow: 0 10px 18px -8px #2dd4bf80;
+      }
+      .btn-outline:hover {
+        background: rgba(45, 212, 191, 0.2);
+        border-color: #2dd4bf;
+      }
+
+      /* skill tags */
+      .skill-tag {
+        background: rgba(45, 212, 191, 0.12);
+        padding: 5px 12px;
+        border-radius: 40px;
+        font-size: 0.75rem;
+        font-weight: 500;
+        backdrop-filter: blur(4px);
+        border: 1px solid rgba(45, 212, 191, 0.25);
+        transition: all 0.2s;
+        display: inline-block;
+      }
+      .skill-tag:hover {
+        background: rgba(45, 212, 191, 0.25);
+        border-color: #2dd4bf;
+      }
+
+      /* project tech badge */
+      .tech-badge {
+        background: #1f2a48;
+        color: #b9e2e0;
+        padding: 4px 12px;
+        border-radius: 24px;
+        font-size: 0.7rem;
+        font-weight: 500;
+        display: inline-block;
+      }
+
+      /* navbar */
+      .navbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        padding: 18px 0;
+        border-bottom: 1px solid rgba(45, 212, 191, 0.2);
+        margin-bottom: 20px;
+        gap: 16px;
+      }
+      .logo {
+        font-size: clamp(1.3rem, 5vw, 1.7rem);
+        font-weight: 800;
+        letter-spacing: -0.5px;
+      }
+      .nav-links {
+        display: flex;
+        gap: clamp(16px, 4vw, 32px);
+        flex-wrap: wrap;
+      }
+      .nav-links a {
+        text-decoration: none;
+        color: #cbd5e1;
+        font-weight: 500;
+        transition: 0.2s;
+        font-size: 0.9rem;
+      }
+      .nav-links a:hover {
+        color: #2dd4bf;
+      }
+
+      /* sections */
+      section {
+        margin: 60px 0;
+      }
+      @media (max-width: 640px) {
+        section {
+          margin: 45px 0;
+        }
+      }
+      .section-title {
+        font-weight: 700;
+        margin-bottom: 32px;
+        display: inline-block;
+        border-left: 5px solid #2dd4bf;
+        padding-left: 18px;
+      }
+
+      /* grids fully responsive */
+      .projects-grid,
+      .cert-grid,
+      .skills-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 24px;
+      }
+      @media (max-width: 640px) {
+        .projects-grid,
+        .cert-grid,
+        .skills-grid {
+          gap: 20px;
+        }
+      }
+      .exp-timeline {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+      }
+
+      .education-card {
+        background: #0f1629;
+        border-radius: 24px;
+        padding: 20px;
+        border-left: 4px solid #2dd4bf;
+      }
+
+      .footer {
+        text-align: center;
+        padding: 35px 0 25px;
+        border-top: 1px solid #1e2a45;
+        margin-top: 50px;
+        color: #8a99b4;
+        font-size: 0.8rem;
+      }
+
+      /* Responsive tweaks */
+      @media (max-width: 780px) {
+        .container {
+          padding: 0 20px;
+        }
+        .navbar {
+          flex-direction: column;
+          text-align: center;
+        }
+        .nav-links {
+          justify-content: center;
+        }
+        .hero-content {
+          padding: 32px 20px !important;
+        }
+        .glass-card {
+          border-radius: 24px;
+        }
+      }
+      @media (max-width: 480px) {
+        .container {
+          padding: 0 16px;
+        }
+        .glass-card {
+          border-radius: 20px;
+        }
+        .education-card {
+          padding: 16px;
+        }
+        .btn {
+          width: 100%;
+          justify-content: center;
+        }
+        .hero-buttons {
+          flex-direction: column;
+          width: 100%;
+        }
+        .hero-buttons a {
+          width: 100%;
+          text-align: center;
+        }
+        .skills-grid,
+        .projects-grid,
+        .cert-grid {
+          grid-template-columns: 1fr;
+        }
+        .section-title {
+          margin-bottom: 24px;
+        }
+      }
+      /* avoid overflow */
+      img,
+      svg,
+      iframe {
+        max-width: 100%;
+      }
+      .cursor {
+        animation: blink 1s step-end infinite;
+      }
+      @keyframes blink {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0;
+        }
+      }
+      .hero-icon {
+        font-size: clamp(2rem, 8vw, 3rem);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <!-- Navigation -->
+      <nav class="navbar">
+        <div class="logo">
+          <span class="gradient-text">Bhuragala Ramesh</span>
+          <span style="font-size: 0.9rem">⚡</span>
+        </div>
+        <div class="nav-links">
+          <a href="#home">Home</a>
+          <a href="#skills">Skills</a>
+          <a href="#experience">Experience</a>
+          <a href="#projects">Projects</a>
+          <a href="#education">Education</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </nav>
+
+      <!-- Hero Section -->
+      <section id="home" style="margin-top: 10px">
+        <div
+          class="glass-card"
+          style="
+            padding: clamp(32px, 6vw, 48px) clamp(24px, 5vw, 40px);
+            text-align: center;
+            background: linear-gradient(145deg, #0c1222, #080c18);
+          "
+        >
+          <div style="margin-bottom: 20px">
+            <i
+              class="fas fa-microchip hero-icon"
+              style="
+                color: #2dd4bf;
+                background: rgba(45, 212, 191, 0.15);
+                padding: 18px;
+                border-radius: 60px;
+              "
+            ></i>
+          </div>
+          <h1 style="font-weight: 800; margin-bottom: 12px">
+            Bhuragala Ramesh
+          </h1>
+          <p
+            style="
+              font-size: clamp(1.1rem, 4vw, 1.4rem);
+              font-weight: 500;
+              color: #a5d8ff;
+            "
+          >
+            <span id="typed-text"></span><span class="cursor">|</span>
+          </p>
+          <p
+            style="
+              max-width: 700px;
+              margin: 20px auto 0;
+              color: #b9c7dd;
+              font-size: clamp(0.85rem, 3vw, 1rem);
+            "
+          >
+           Software dev| Electronics & Communication Engineer | Embedded Systems | IoT
+            Innovator | EV Tech Enthusiast
+          </p>
+          <div
+            class="hero-buttons"
+            style="
+              display: flex;
+              gap: 16px;
+              justify-content: center;
+              margin-top: 32px;
+              flex-wrap: wrap;
+            "
+          >
+            <a href="#contact" class="btn btn-primary"
+              ><i class="fas fa-paper-plane"></i> Get in touch</a
+            >
+            <!-- Direct download link to the original PDF file -->
+            <a
+              href="file/Bhuragala_Ramesh_Resume_Updated.pdf"
+              class="btn btn-outline"
+              download
+              id="resumeBtn"
+            >
+              <i class="fas fa-file-pdf"></i> Download Resume (PDF)
+            </a>
+          </div>
+          <div
+            style="
+              margin-top: 32px;
+              display: flex;
+              justify-content: center;
+              gap: 28px;
+              font-size: 1.3rem;
+              flex-wrap: wrap;
+            "
+          >
+            <a
+              href="https://github.com/ramesh0953"
+              style="color: #cde1ff"
+              target="_blank"
+              aria-label="GitHub"
+              ><i class="fab fa-github"></i
+            ></a>
+            <a
+              href="https://www.linkedin.com/in/bhuragala-ramesh-2208a025a"
+              style="color: #cde1ff"
+              target="_blank"
+              aria-label="LinkedIn"
+              ><i class="fab fa-linkedin-in"></i
+            ></a>
+            <a
+              href="https://x.com/BRamesh11368"
+              style="color: #cde1ff"
+              target="_blank"
+              aria-label="Twitter"
+              ><i class="fab fa-twitter"></i
+            ></a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Professional Summary -->
+      <div class="glass-card" style="padding: 24px 28px; margin-top: -16px">
+        <div
+          style="display: flex; gap: 16px; align-items: center; flex-wrap: wrap"
+        >
+          <i class="fas fa-bolt" style="font-size: 1.8rem; color: #2dd4bf"></i>
+          <p style="font-size: 0.95rem; line-height: 1.5">
+            <strong>⚡ Results-driven</strong> Electronics & Communication
+            Engineer with hands-on experience in embedded systems, Python
+            automation, and IoT-based solutions. Proficient in C/C++, Python,
+            8051 microcontrollers, and sensor integration. Certified in
+            Industrial Automation & EV systems, eager to deliver scalable
+            embedded software for agile teams.
+          </p>
+        </div>
+      </div>
+
+      <!-- Technical Skills Section -->
+      <section id="skills">
+        <h2 class="section-title">
+          <i class="fas fa-code"></i> Technical Arsenal
+        </h2>
+        <div class="skills-grid">
+          <div class="glass-card" style="padding: 24px">
+            <h3><i class="fas fa-language"></i> Languages</h3>
+            <div
+              style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px"
+            >
+              <span class="skill-tag">Python</span
+              ><span class="skill-tag">C</span
+              ><span class="skill-tag">Embedded C</span
+              ><span class="skill-tag">C++ (Basics)</span>
+            </div>
+          </div>
+          <div class="glass-card" style="padding: 24px">
+            <h3><i class="fas fa-microchip"></i> Embedded/Hardware</h3>
+            <div
+              style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px"
+            >
+              <span class="skill-tag">8051 MCU</span
+              ><span class="skill-tag">UART/I2C/SPI</span
+              ><span class="skill-tag">LCD Interfacing</span
+              ><span class="skill-tag">Ultrasonic Sensors</span
+              ><span class="skill-tag">Actuators</span>
+            </div>
+          </div>
+          <div class="glass-card" style="padding: 24px">
+            <h3><i class="fas fa-cloud-upload-alt"></i> IoT & Automation</h3>
+            <div
+              style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px"
+            >
+              <span class="skill-tag">Sensor Fusion</span
+              ><span class="skill-tag">Cloud Integration</span
+              ><span class="skill-tag">Vehicle Diagnostics</span
+              ><span class="skill-tag">Autonomous Systems</span>
+            </div>
+          </div>
+          <div class="glass-card" style="padding: 24px">
+            <h3><i class="fas fa-tools"></i> Tools & Platforms</h3>
+            <div
+              style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px"
+            >
+              <span class="skill-tag">Keil uVision</span
+              ><span class="skill-tag">Arduino IDE</span
+              ><span class="skill-tag">Google Play Console</span
+              ><span class="skill-tag">NPTEL LMS</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Experience & Internships -->
+      <section id="experience">
+        <h2 class="section-title">
+          <i class="fas fa-briefcase"></i> Work Experience
+        </h2>
+        <div class="exp-timeline">
+          <div class="glass-card" style="padding: 24px">
+            <div
+              style="
+                display: flex;
+                justify-content: space-between;
+                flex-wrap: wrap;
+                gap: 10px;
+              "
+            >
+              <h3>🐍 Python Programming Intern</h3>
+              <span
+                style="
+                  background: #1f2a48;
+                  padding: 4px 12px;
+                  border-radius: 24px;
+                  font-size: 0.75rem;
+                "
+                >Nov 2024 - May 2025</span
+              >
+            </div>
+            <p style="margin: 12px 0 12px; color: #b9c7dd">
+              Remote · InterN Course
+            </p>
+            <ul style="margin-left: 20px; color: #cfdfff; line-height: 1.6">
+              <li>
+                Developed Python scripts for data processing & automation,
+                applying OOP and data structures for modular applications.
+              </li>
+              <li>
+                Built mini-projects with REST API integration, file I/O, and
+                data manipulation using Python libraries.
+              </li>
+              <li>
+                Optimized code efficiency, collaborated in debugging, and
+                improved execution performance.
+              </li>
+            </ul>
+          </div>
+          <div class="glass-card" style="padding: 24px">
+            <div
+              style="
+                display: flex;
+                justify-content: space-between;
+                flex-wrap: wrap;
+                gap: 10px;
+              "
+            >
+              <h3>⚙️ Embedded Systems Intern</h3>
+              <span
+                style="
+                  background: #1f2a48;
+                  padding: 4px 12px;
+                  border-radius: 24px;
+                  font-size: 0.75rem;
+                "
+                >Aug 2024 - Oct 2024</span
+              >
+            </div>
+            <p style="margin: 12px 0 12px">Chennai · Internship Program</p>
+            <ul style="margin-left: 20px; color: #cfdfff">
+              <li>
+                Programmed 8051 microcontrollers in Embedded C for real-time
+                hardware control & peripheral interfacing (LCD, timers,
+                interrupts).
+              </li>
+              <li>
+                Debugged embedded firmware and validated hardware; received
+                certification.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Projects -->
+      <section id="projects">
+        <h2 class="section-title">
+          <i class="fas fa-project-diagram"></i> Flagship Projects
+        </h2>
+        <div class="projects-grid">
+          <div
+            class="glass-card"
+            style="padding: 24px; display: flex; flex-direction: column"
+          >
+            <i
+              class="fas fa-car-battery"
+              style="font-size: 2.2rem; color: #2dd4bf"
+            ></i>
+            <h3 style="margin: 16px 0 6px; font-size: 1.3rem">
+              Cloud-Integrated IoT BMS for EV
+            </h3>
+            <p style="font-size: 0.7rem; color: #9baec4">
+              Major Project · 2025
+            </p>
+            <p style="margin: 14px 0">
+              IoT-based Battery Management System monitoring voltage, current,
+              temperature & SoC in real-time. Cloud dashboard for remote
+              tracking, alerts & historical analytics. Firmware logic
+              over-voltage/under-voltage & over-temp protection.
+            </p>
+            <div
+              style="display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0"
+            >
+              <span class="tech-badge">IoT</span
+              ><span class="tech-badge">Embedded C</span
+              ><span class="tech-badge">Python</span
+              ><span class="tech-badge">Cloud Integration</span
+              ><span class="tech-badge">EV Systems</span>
+            </div>
+          </div>
+          <div
+            class="glass-card"
+            style="padding: 24px; display: flex; flex-direction: column"
+          >
+            <i
+              class="fas fa-robot"
+              style="font-size: 2.2rem; color: #2dd4bf"
+            ></i>
+            <h3 style="margin: 16px 0 6px">
+              Autonomous Obstacle-Avoiding Robot
+            </h3>
+            <p style="font-size: 0.7rem; color: #9baec4">
+              IoT / Embedded · Feb 2025
+            </p>
+            <p style="margin: 14px 0">
+              Autonomous robotic vehicle using ultrasonic sensors for real-time
+              obstacle detection & avoidance. Dynamic path-correction
+              algorithms, motor driver integration & threshold tuning for robust
+              performance.
+            </p>
+            <div
+              style="display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0"
+            >
+              <span class="tech-badge">Embedded C</span
+              ><span class="tech-badge">Sensor Fusion</span
+              ><span class="tech-badge">Robotics</span
+              ><span class="tech-badge">8051 MCU</span>
+            </div>
+          </div>
+          <div
+            class="glass-card"
+            style="padding: 24px; display: flex; flex-direction: column"
+          >
+            <i class="fas fa-sun" style="font-size: 2.2rem; color: #2dd4bf"></i>
+            <h3 style="margin: 16px 0 6px">Solar Powered Rain Alert System</h3>
+            <p style="font-size: 0.7rem; color: #9baec4">Mini Project · 2024</p>
+            <p style="margin: 14px 0">
+              Solar-powered rain detection using rain sensor module, triggering
+              buzzer/LED alerts. Off-grid autonomous operation with integrated
+              solar panel for sustainable outdoor deployment.
+            </p>
+            <div
+              style="display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0"
+            >
+              <span class="tech-badge">Solar Energy</span
+              ><span class="tech-badge">Embedded C</span
+              ><span class="tech-badge">IoT</span
+              ><span class="tech-badge">Low-Power</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Education Section -->
+      <section id="education">
+        <h2 class="section-title">
+          <i class="fas fa-graduation-cap"></i> Academic Journey
+        </h2>
+        <div style="display: grid; gap: 20px">
+          <div class="education-card">
+            <div
+              style="
+                display: flex;
+                justify-content: space-between;
+                flex-wrap: wrap;
+                gap: 8px;
+              "
+            >
+              <h3>📘 B.Tech, Electronics & Communication Engineering</h3>
+              <span>Sep 2022 - May 2026</span>
+            </div>
+            <p>
+              Bharath Institute of Higher Education and Research, Chennai |
+              <strong>CGPA: 9.29/10</strong>
+            </p>
+            <p
+              style="margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px"
+            >
+              <span class="skill-tag">Embedded Systems</span>
+              <span class="skill-tag">Communication Networks</span>
+              <span class="skill-tag">Microprocessors</span>
+              <span class="skill-tag">Signal Processing</span>
+              <span class="skill-tag">Digital Electronics</span>
+            </p>
+          </div>
+          <div class="education-card">
+            <div
+              style="
+                display: flex;
+                justify-content: space-between;
+                flex-wrap: wrap;
+                gap: 8px;
+              "
+            >
+              <h3>📖 Intermediate (MPC)</h3>
+              <span>July 2020 - March 2022</span>
+            </div>
+            <p>
+              Sri Prathiba Junior College, Ongole |
+              <strong>CGPA: 6.87/10</strong>
+            </p>
+          </div>
+          <div class="education-card">
+            <div
+              style="
+                display: flex;
+                justify-content: space-between;
+                flex-wrap: wrap;
+                gap: 8px;
+              "
+            >
+              <h3>🏫 Secondary School Certificate (SSC)</h3>
+              <span>June 2019 - April 2020</span>
+            </div>
+            <p>Vasavi Vidyankathan | <strong>CGPA: 9.4/10</strong></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Certifications -->
+      <section>
+        <h2 class="section-title">
+          <i class="fas fa-certificate"></i> Certifications & Achievements
+        </h2>
+        <div class="cert-grid">
+          <div class="glass-card" style="padding: 20px">
+            <i class="fas fa-industry" style="margin-right: 12px"></i>
+            <strong>Bosch Limited Industrial Training</strong><br />5 Days |
+            Quality, Automation, Sensors, Vehicle Diagnostics (Aug 2025)
+          </div>
+          <div class="glass-card" style="padding: 20px">
+            <i class="fas fa-charging-station"></i>
+            <strong>Electric Vehicle Training</strong><br />GTT Foundation
+            (Accenture-supported) · EV Architecture, BMS, Power Electronics
+            (2025)
+          </div>
+          <div class="glass-card" style="padding: 20px">
+            <i class="fab fa-google"></i>
+            <strong>Google Play Store Listing Certification</strong><br />Google
+            Play Academy · App publishing, metadata optimization (May 2025)
+          </div>
+          <div class="glass-card" style="padding: 20px">
+            <i class="fas fa-network-wired"></i>
+            <strong>NPTEL: Communication Networks</strong><br />IIT Kharagpur ·
+            OSI/TCP-IP, Routing Protocols, Network Security (Jan-Apr 2025)
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact Section -->
+      <section id="contact">
+        <h2 class="section-title">
+          <i class="fas fa-paper-plane"></i> Let's Connect
+        </h2>
+        <div
+          class="glass-card"
+          style="
+            padding: 32px 28px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 30px;
+          "
+        >
+          <div>
+            <h3>📍 Reach out for collaborations</h3>
+            <p style="margin: 18px 0 12px">
+              <i class="fas fa-envelope" style="width: 28px"></i>
+              rameshbhuragala143@gmail.com
+            </p>
+            <p><i class="fas fa-phone-alt"></i> +91 80745 24542</p>
+            <p><i class="fas fa-map-marker-alt"></i> Chennai, India</p>
+            <div
+              style="
+                margin-top: 24px;
+                display: flex;
+                gap: 24px;
+                flex-wrap: wrap;
+              "
+            >
+              <a
+                href="https://github.com/ramesh0953"
+                style="color: #2dd4bf; font-size: 1.5rem"
+                target="_blank"
+                aria-label="GitHub"
+                ><i class="fab fa-github"></i
+              ></a>
+              <a
+                href="https://www.linkedin.com/in/bhuragala-ramesh-2208a025a"
+                style="color: #2dd4bf; font-size: 1.5rem"
+                target="_blank"
+                aria-label="LinkedIn"
+                ><i class="fab fa-linkedin"></i
+              ></a>
+              <a
+                href="https://x.com/BRamesh11368"
+                style="color: #2dd4bf; font-size: 1.5rem"
+                target="_blank"
+                aria-label="Dev"
+                ><i class="fab fa-dev"></i
+              ></a>
+            </div>
+          </div>
+          <div style="flex: 1; min-width: 180px">
+            <p style="font-weight: 500">
+              ⚡ Open for embedded software roles, IoT automation projects, and
+              EV innovations. Let's build the future of intelligent systems
+              together.
+            </p>
+            <a
+              href="mailto:rameshbhuragala143@gmail.com"
+              class="btn btn-primary"
+              style="margin-top: 25px; display: inline-flex"
+              ><i class="fas fa-envelope-open-text"></i> Send a message</a
+            >
+          </div>
+        </div>
+      </section>
+      <footer class="footer">
+        <p>
+          © 2026 Bhuragala Ramesh — Embedded & IoT Portfolio. All insights based
+          on real-world projects and certifications.
+        </p>
+      </footer>
+    </div>
+
+    <script>
+      // Typing animation only (no PDF generation)
+      const roles = [
+        "Software Dev",
+        "Embedded Systems Engineer",
+        "IoT Automation Architect",
+        "EV & BMS Enthusiast",
+        "C/Embedded C Developer",
+      ];
+      let idx = 0,
+        charIndex = 0,
+        currentText = "",
+        isDeleting = false;
+      const typedSpan = document.getElementById("typed-text");
+      function typeEffect() {
+        if (!typedSpan) return;
+        if (isDeleting) {
+          currentText = roles[idx].substring(0, charIndex - 1);
+          charIndex--;
+          if (charIndex === 0) {
+            isDeleting = false;
+            idx = (idx + 1) % roles.length;
+          }
+        } else {
+          currentText = roles[idx].substring(0, charIndex + 1);
+          charIndex++;
+          if (charIndex === roles[idx].length) {
+            isDeleting = true;
+            setTimeout(() => {}, 1500);
+          }
+        }
+        typedSpan.innerText = currentText;
+        setTimeout(typeEffect, isDeleting ? 70 : 110);
+      }
+
+      document.addEventListener("DOMContentLoaded", () => {
+        typeEffect();
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll(".nav-links a").forEach((anchor) => {
+          anchor.addEventListener("click", function (e) {
+            const href = this.getAttribute("href");
+            if (href && href.startsWith("#")) {
+              e.preventDefault();
+              const target = document.querySelector(href);
+              if (target)
+                target.scrollIntoView({ behavior: "smooth", block: "start" });
+            }
+          });
+        });
+
+        const contactBtn = document.querySelector(
+          ".btn-primary[href='#contact']"
+        );
+        if (contactBtn) {
+          contactBtn.addEventListener("click", (e) => {
+            e.preventDefault();
+            document
+              .querySelector("#contact")
+              .scrollIntoView({ behavior: "smooth" });
+          });
+        }
+      });
+    </script>
+  </body>
+</html>
